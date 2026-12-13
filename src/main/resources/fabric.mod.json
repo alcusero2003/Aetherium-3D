@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "aetherium_3d",
+  "version": "${version}",
+  "name": "AETHERIUM-3D",
+  "description": "Cliente 3D de entidades, equipamiento, efectos y animaciones de AETHERIUM.",
+  "authors": ["AETHERIUM"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.aetherium.threed.Aetherium3DClient"] },
+  "depends": { "fabricloader": ">=0.16.10", "minecraft": "1.21.4", "java": ">=21", "fabric-api": "*" }
+}
