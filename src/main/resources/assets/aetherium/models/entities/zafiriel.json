@@ -1,0 +1,13 @@
+{
+ "formatVersion":1,"id":"aetherium:zafiriel","textureWidth":64,"textureHeight":64,
+ "bones":[
+  {"name":"root","parent":null,"pivot":{"x":0.0,"y":0.0,"z":0.0},"cubes":[]},
+  {"name":"body","parent":"root","pivot":{"x":0.0,"y":8.0,"z":0.0},"cubes":[
+   {"origin":{"x":-3.0,"y":5.0,"z":-5.0},"size":{"x":6.0,"y":5.0,"z":10.0},"faces":{
+    "north":{"u":0.0,"v":0.0,"width":6.0,"height":5.0},"south":{"u":12.0,"v":0.0,"width":6.0,"height":5.0},
+    "east":{"u":6.0,"v":0.0,"width":5.0,"height":5.0},"west":{"u":11.0,"v":0.0,"width":5.0,"height":5.0},
+    "up":{"u":6.0,"v":5.0,"width":6.0,"height":10.0},"down":{"u":18.0,"v":5.0,"width":6.0,"height":10.0}
+   }}
+  ]}
+ ]
+}
