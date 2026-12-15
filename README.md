@@ -7,7 +7,7 @@ Mod cliente Fabric para recursos visuales 3D de AETHERIUM: entidades, armas, equ
 - Servidor Paper 1.21.4; la lógica de juego permanece en el servidor.
 
 ## Estado
-**0.2.0 — formato de modelos cúbicos y evaluador de animaciones.** Incluye validación de jerarquías, UV por cara, keyframes de traslación/rotación/escala e interpolación por hueso. Todavía no incluye renderer final ni carga JSON conectada al juego.
+**0.2.1 — carga y validación de modelos JSON.** El cliente ahora descubre los modelos de `assets/aetherium/models/entities/` durante la recarga de recursos, los valida (jerarquía, ciclos, seis caras UV y límites de textura) y los registra de forma segura. El renderer conectado a entidades del juego sigue pendiente.
 
 ## Principios
 - Paper es autoritativo para IA, daño, habilidades, inventario y resultados.

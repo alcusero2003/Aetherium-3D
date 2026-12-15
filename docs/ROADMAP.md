@@ -9,7 +9,8 @@
 - [x] Keyframes por hueso: traslación, rotación y escala.
 - [x] Evaluador de poses con interpolación lineal y bucle continuo.
 - [x] Modelo de referencia inicial de Zafiriel.
-- [ ] Carga JSON desde recursos del cliente y renderizado de geometría.
+- [x] Carga JSON desde recursos del cliente y registro validado de modelos.
+- [ ] Renderizado de geometría conectado a entidades AETHERIUM.
 
 ## 0.3.0 — entidades
 - [ ] Protocolo de identificación sincronizado con Paper.
