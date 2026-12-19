@@ -8,5 +8,6 @@
   "license": "MIT",
   "environment": "client",
   "entrypoints": { "client": ["com.aetherium.threed.Aetherium3DClient"] },
+  "recommends": { "aetherium": ">=0.4.0" },
   "depends": { "fabricloader": ">=0.16.10", "minecraft": "1.21.4", "java": ">=21", "fabric-api": "*" }
 }
