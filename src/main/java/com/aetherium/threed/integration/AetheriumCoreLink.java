@@ -38,11 +38,11 @@ public final class AetheriumCoreLink {
                     .orElseThrow().getMetadata().getVersion().getFriendlyString();
             Constructor<?> constructor = descriptorApi.getConstructor(
                     String.class, String.class, platformApi, String.class, List.class);
-            Object descriptor = constructor.newInstance("aetherium:3d", version, fabric, "^0.4.0", List.of());
+            Object descriptor = constructor.newInstance("aetherium:threed", version, fabric, "^0.4.0", List.of());
             InvocationHandler handler = (proxy, method, args) -> switch (method.getName()) {
                 case "descriptor" -> descriptor;
                 case "onEnable", "onDisable" -> null;
-                case "toString" -> "AETHERIUM module aetherium:3d";
+                case "toString" -> "AETHERIUM module aetherium:threed";
                 case "hashCode" -> System.identityHashCode(proxy);
                 case "equals" -> proxy == (args == null ? null : args[0]);
                 default -> throw new UnsupportedOperationException(method.getName());
@@ -51,7 +51,7 @@ public final class AetheriumCoreLink {
             coreClientApi = Class.forName("io.aetherium.core.fabric.AetheriumFabricClient", true, loader);
             coreClientApi.getMethod("registerModule", moduleApi).invoke(null, module);
             connected = true;
-            LOGGER.info("Registered AETHERIUM-3D with CORE as aetherium:3d.");
+            LOGGER.info("Registered AETHERIUM-3D with CORE as aetherium:threed.");
             ClientLifecycleEvents.CLIENT_STOPPING.register(client -> disconnect());
         } catch (ReflectiveOperationException | LinkageError | RuntimeException failure) {
             LOGGER.warn("Could not register AETHERIUM-3D with CORE; continuing standalone.", rootCause(failure));
