@@ -1,5 +1,7 @@
 package com.aetherium.threed;
 
+import com.aetherium.threed.integration.AetheriumCoreLink;
+
 import com.aetherium.threed.assets.AssetRegistry;
 import com.aetherium.threed.assets.ModelResourceLoader;
 import net.fabricmc.api.ClientModInitializer;
@@ -30,6 +32,7 @@ public final class Aetherium3DClient implements ClientModInitializer {
                         LOGGER.info("AETHERIUM-3D cargó {} modelos cúbicos.", loaded);
                     }
                 });
+        AetheriumCoreLink.connect();
         LOGGER.info("AETHERIUM-3D client runtime initialized (0.2.1).");
     }
 }
