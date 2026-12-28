@@ -6,7 +6,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import java.io.Reader;
 import java.util.Map;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 
@@ -20,12 +20,12 @@ public final class ModelResourceLoader {
 
     public static int reload(ResourceManager manager) {
         AssetRegistry.clear();
-        Map<ResourceLocation, Resource> resources = manager.listResources("models/entities",
+        Map<Identifier, Resource> resources = manager.listResources("models/entities",
                 id -> id.getNamespace().equals("aetherium") && id.getPath().endsWith(SUFFIX));
         int loaded = 0;
 
-        for (Map.Entry<ResourceLocation, Resource> entry : resources.entrySet()) {
-            ResourceLocation resourceId = entry.getKey();
+        for (Map.Entry<Identifier, Resource> entry : resources.entrySet()) {
+            Identifier resourceId = entry.getKey();
             String path = resourceId.getPath();
             if (!path.startsWith(PREFIX) || path.length() <= PREFIX.length() + SUFFIX.length()) {
                 continue;
