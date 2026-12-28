@@ -7,9 +7,9 @@ import com.aetherium.threed.assets.ModelResourceLoader;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
-import net.minecraft.resource.ResourceManager;
-import net.minecraft.resource.ResourceType;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.resources.ResourceManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,11 +19,11 @@ public final class Aetherium3DClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         AssetRegistry.bootstrap();
-        ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(
+        ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(
                 new SimpleSynchronousResourceReloadListener() {
                     @Override
-                    public Identifier getFabricId() {
-                        return Identifier.of("aetherium_3d", "model_assets");
+                    public ResourceLocation getFabricId() {
+                        return ResourceLocation.fromNamespaceAndPath("aetherium_3d", "model_assets");
                     }
 
                     @Override

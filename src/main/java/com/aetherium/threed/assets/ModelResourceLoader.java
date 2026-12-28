@@ -4,12 +4,11 @@ import com.aetherium.threed.Aetherium3DClient;
 import com.aetherium.threed.model.ModelDefinition;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import net.minecraft.resource.Resource;
-import net.minecraft.resource.ResourceManager;
-import net.minecraft.util.Identifier;
-
 import java.io.Reader;
 import java.util.Map;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 /** Loads and validates AETHERIUM cuboid model JSON during client resource reloads. */
 public final class ModelResourceLoader {
@@ -21,12 +20,12 @@ public final class ModelResourceLoader {
 
     public static int reload(ResourceManager manager) {
         AssetRegistry.clear();
-        Map<Identifier, Resource> resources = manager.findResources("models/entities",
+        Map<ResourceLocation, Resource> resources = manager.listResources("models/entities",
                 id -> id.getNamespace().equals("aetherium") && id.getPath().endsWith(SUFFIX));
         int loaded = 0;
 
-        for (Map.Entry<Identifier, Resource> entry : resources.entrySet()) {
-            Identifier resourceId = entry.getKey();
+        for (Map.Entry<ResourceLocation, Resource> entry : resources.entrySet()) {
+            ResourceLocation resourceId = entry.getKey();
             String path = resourceId.getPath();
             if (!path.startsWith(PREFIX) || path.length() <= PREFIX.length() + SUFFIX.length()) {
                 continue;
@@ -41,7 +40,7 @@ public final class ModelResourceLoader {
                 continue;
             }
 
-            try (Reader reader = entry.getValue().getReader()) {
+            try (Reader reader = entry.getValue().openAsReader()) {
                 ModelDefinition model = GSON.fromJson(reader, ModelDefinition.class);
                 if (model == null) throw new IllegalArgumentException("El JSON no contiene un modelo");
                 AssetRegistry.register(assetId, model);
